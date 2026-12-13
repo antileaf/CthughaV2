@@ -5,10 +5,10 @@
       "本回合剩余时间内每当 #y灼伤牌 或 #y炎之精 造成伤害时，获得 #b%d 点 #y格挡 。"
     ]
   },
-  "Cthugha:HeiYanPower": {
-    "NAME": "黑焰",
+  "Cthugha:LifeburnPower": {
+    "NAME": "燃命",
     "DESCRIPTIONS": [
-      "受黑焰影响的生物失去 #b%d 点最大生命，并会在他们的回合开始时失去黑焰值 #b%d%% ( #b%d ) 的生命和最大生命。"
+      "受燃命影响的生物失去 #b%d 点最大生命，并会在他们的回合开始时失去燃命值 #b%d%% ( #b%d ) 的生命和最大生命。"
     ]
   },
   "Cthugha:HeiYanDaoRenPower": {
@@ -155,6 +155,24 @@
     "NAME": "列星随旋",
     "DESCRIPTIONS": [
       "每当 #y生成 #y炎之精 栏位中 NL 首位：抽 #b%d 张牌； NL 末位：获得 [E] 。"
+    ]
+  },
+  "Cthugha:EvanescentRadiancePower": {
+    "NAME": "流晖",
+    "DESCRIPTIONS": [
+      "每当你打出一张攻击牌 ，在本回合失去 #b%1$d 点 #y敏捷 ； NL 每当你打出一张技能牌 ，在本回合失去 #b%1$d 点 #y力量 。"
+    ]
+  },
+  "Cthugha:BurnStuddedPower": {
+    "NAME": "灼伤熠熠",
+    "DESCRIPTIONS": [
+      "本回合，所有 #y灼伤熠熠 的 #y瞬燃 值增加 #b%d 。"
+    ]
+  },
+  "Cthugha:JadeCandlePower": {
+    "NAME": "玉烛",
+    "DESCRIPTIONS": [
+      "本回合，所有 #y衔烛 效果可以直接生效。"
     ]
   },
 

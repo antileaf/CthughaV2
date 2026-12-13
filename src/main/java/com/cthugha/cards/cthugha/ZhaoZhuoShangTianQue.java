@@ -30,7 +30,7 @@ public class ZhaoZhuoShangTianQue extends AbstractCthughaCard {
     public ZhaoZhuoShangTianQue() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, TYPE, COLOR, RARITY, TARGET);
 
-        this.block = this.baseBlock = 20;
+        this.block = this.baseBlock = 16;
         this.tags.add(CustomTags.Burn_Card);
     }
 
@@ -43,7 +43,8 @@ public class ZhaoZhuoShangTianQue extends AbstractCthughaCard {
     public void upgrade() {
         if (!this.upgraded) {
             this.upgradeName();
-            this.upgradeBaseCost(2);
+//            this.upgradeBaseCost(2);
+            this.upgradeBlock(5);
             this.initializeDescription();
         }
     }

@@ -3,6 +3,7 @@ package com.cthugha.utils;
 import basemod.ReflectionHacks;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.cthugha.Cthugha_Core;
 import com.cthugha.cards.cthugha.*;
 import com.cthugha.dungeons.the_tricuspid_gate.monsters.Areshkagal;
 import com.cthugha.enums.MyPlayerClassEnum;
@@ -126,31 +127,24 @@ public class HistoryHelper {
 		HistoryHelper.Stats stats = HistoryHelper.checkHistories();
 
 		if (stats.deified) {
-			SignatureHelper.unlock(Burn.ID, true);
-			SignatureHelper.unlock(ShiftingStar.ID, true);
-			logger.info("Has defeated Areshkagal before, Signature of Burn and Shifting Star unlocked!");
+			Arrays.stream(CthughaHelper.Signature_Act5).forEach(id -> {
+				SignatureHelper.unlock(id, true);
+			});
+			
+			logger.info("Has defeated Areshkagal before, Signatures of {} unlocked!",
+					(Object) CthughaHelper.Signature_Act5);
 		}
 
-		ArrayList<String> A20 = new ArrayList<String>() {{
-			add(DaoHuoShiYan.ID);
-			add(HeLuSiZhiYan.ID);
-			add(YingHuoLiHuo.ID);
-		}};
-
-		ArrayList<String> OriginalCharA20 = new ArrayList<String>() {{
-			add(ChiYanHuaZhan.ID);
-		}};
-
 		if (stats.deifiedA20) {
-			A20.forEach(id -> {
+			Arrays.stream(CthughaHelper.Signature_A20Act5).forEach(id -> {
 				SignatureHelper.unlock(id, true);
 			});
 
-			logger.info("Has defeated Areshkagal A20 before, Signature of A20 cards unlocked!");
+			logger.info("Has defeated Areshkagal A20 before, Signature of A20 Act5 cards unlocked!");
 		}
 
 		if (stats.originalCharA20) {
-			OriginalCharA20.forEach(id -> {;
+			Arrays.stream(CthughaHelper.Signature_OriginalCharA20).forEach(id -> {
 				SignatureHelper.unlock(id, true);
 			});
 

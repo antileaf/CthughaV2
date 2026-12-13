@@ -46,12 +46,18 @@ public class ChunHuo extends AbstractCthughaCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        if (this.shining())
-            this.addToBot(new DrawCardAction(p, this.secondaryMagicNumber));
+        if (this.shiningCheck())
+            this.onShining();
     }
 
+    @Override
     public void triggerWhenDrawn() {
         this.addToBot(new DrawSpecificCardAction(CthughaHelper::isBurnCard, this.secondaryMagicNumber));
+    }
+    
+    @Override
+    public void onShining() {
+        this.addToBot(new DrawCardAction(AbstractDungeon.player, this.secondaryMagicNumber));
     }
 
     @Override
@@ -60,5 +66,4 @@ public class ChunHuo extends AbstractCthughaCard {
             this.addToBot(new DrawCardAction(AbstractDungeon.player, this.magicNumber));
         }
     }
-
 }

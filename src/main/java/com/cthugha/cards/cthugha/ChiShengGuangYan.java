@@ -36,7 +36,7 @@ public class ChiShengGuangYan extends AbstractCthughaCard {
         if (!this.upgraded) {
             this.upgradeName();
             this.upgradeMagicNumber(1);
-            this.rawDescription = UPGRADE_DESCRIPTION;
+//            this.rawDescription = UPGRADE_DESCRIPTION;
             this.initializeDescription();
         }
     }

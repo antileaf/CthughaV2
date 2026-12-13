@@ -3,7 +3,7 @@ package com.cthugha.cards.cthugha;
 import com.cthugha.cards.AbstractCthughaCard;
 import com.cthugha.enums.AbstractCardEnum;
 import com.cthugha.utils.CthughaHelper;
-import com.cthugha.power.HeiYanPower;
+import com.cthugha.power.LifeburnPower;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -19,9 +19,9 @@ public class MingDingZhiSi extends AbstractCthughaCard {
     private static final String NAME = cardStrings.NAME;
     private static final String DESCRIPTION = cardStrings.DESCRIPTION;
     private static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
-    private static final String IMG_PATH = "cthughaResources/img/card/130.png";
+    private static final String IMG_PATH = "cthughaResources/img/card/Divine Death.png";
     private static final int COST = 1;
-    private static final CardType TYPE = CardType.SKILL;
+    private static final CardType TYPE = CardType.POWER;
     private static final CardColor COLOR = AbstractCardEnum.CTHUGHA_CARD_COLOR;;
     private static final CardRarity RARITY = CardRarity.UNCOMMON;
     private static final CardTarget TARGET = CardTarget.NONE;
@@ -48,11 +48,11 @@ public class MingDingZhiSi extends AbstractCthughaCard {
     public void use(AbstractPlayer p, AbstractMonster m) {
         this.addToBot(new DrawCardAction(1));
 
-        HeiYanPower.percentage *= this.magicNumber;
+        LifeburnPower.percentage *= this.magicNumber;
 
         for (AbstractMonster monster : AbstractDungeon.getMonsters().monsters) {
             for (AbstractPower power : monster.powers) {
-                if (power instanceof HeiYanPower) {
+                if (power instanceof LifeburnPower) {
                     power.updateDescription();
                 }
             }

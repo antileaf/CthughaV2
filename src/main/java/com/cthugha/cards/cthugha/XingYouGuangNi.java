@@ -1,6 +1,6 @@
 package com.cthugha.cards.cthugha;
 
-import com.cthugha.actions.ForEachYanZhiJingAction;
+import com.cthugha.actions.common.ForEachYanZhiJingAction;
 import com.cthugha.actions.common.BaoYanAction;
 import com.cthugha.actions.common.CthughaAddTempHPAction;
 import com.cthugha.cards.AbstractCthughaCard;
@@ -43,10 +43,8 @@ public class XingYouGuangNi extends AbstractCthughaCard {
     public void use(AbstractPlayer p, AbstractMonster m) {
         this.addToBot(new BaoYanAction(this, new CthughaAddTempHPAction(p, p, this.magicNumber)));
 
-        this.addToBot(new ForEachYanZhiJingAction(count -> {
-            for (int i = 0; i < count; i++)
-                this.addToTop(new GainBlockAction(p, this.block));
-        }, true));
+        this.addToBot(new ForEachYanZhiJingAction(orb ->
+                this.addToTop(new GainBlockAction(p, this.block)), true));
     }
 
     @Override

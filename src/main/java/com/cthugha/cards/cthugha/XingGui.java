@@ -1,6 +1,6 @@
 package com.cthugha.cards.cthugha;
 
-import com.cthugha.actions.ForEachYanZhiJingAction;
+import com.cthugha.actions.common.ForEachYanZhiJingAction;
 import com.cthugha.actions.common.BaoYanAction;
 import com.cthugha.cards.AbstractCthughaCard;
 import com.cthugha.enums.AbstractCardEnum;
@@ -52,10 +52,9 @@ public class XingGui extends AbstractCthughaCard {
 				new DamageInfo(p, this.secondaryDamage, this.damageTypeForTurn),
 				AbstractGameAction.AttackEffect.BLUNT_HEAVY)));
 
-		this.addToBot(new ForEachYanZhiJingAction(count -> {
-			for (int i = 0; i < count; i++)
-				this.addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn),
-						AbstractGameAction.AttackEffect.BLUNT_HEAVY));
+		this.addToBot(new ForEachYanZhiJingAction(orb -> {
+			this.addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn),
+					AbstractGameAction.AttackEffect.BLUNT_HEAVY));
 		}, true));
 	}
 

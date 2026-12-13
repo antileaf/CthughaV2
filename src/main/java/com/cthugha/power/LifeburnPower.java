@@ -1,7 +1,6 @@
 package com.cthugha.power;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.cthugha.actions.DecreaseMonsterMaxHealthAction;
 import com.cthugha.utils.CthughaHelper;
 import com.evacipated.cardcrawl.mod.stslib.powers.interfaces.HealthBarRenderPower;
@@ -11,14 +10,14 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
-public class HeiYanPower extends AbstractPower implements HealthBarRenderPower {
-    public static final String POWER_ID = CthughaHelper.makeID(HeiYanPower.class.getSimpleName());
+public class LifeburnPower extends AbstractPower implements HealthBarRenderPower {
+    public static final String POWER_ID = CthughaHelper.makeID(LifeburnPower.class.getSimpleName());
     private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings(POWER_ID);
 
     public static int percentage = 10; // 10%
     public static final int BASE_PERCENTAGE = 10;
 
-    public HeiYanPower(AbstractCreature owner, int amount) {
+    public LifeburnPower(AbstractCreature owner, int amount) {
         this.ID = POWER_ID;
         this.name = powerStrings.NAME;
         this.owner = owner;

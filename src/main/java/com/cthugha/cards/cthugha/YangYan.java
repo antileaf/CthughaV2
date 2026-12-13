@@ -53,6 +53,9 @@ public class YangYan extends AbstractCthughaCard {
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         this.addToBot(new DamageAction(m, new DamageInfo(p, this.damage)));
+        
+        this.addToBot(new ApplyPowerAction(AbstractDungeon.player, AbstractDungeon.player,
+                new YangYanPower(AbstractDungeon.player, 1)));
     }
 
     @Override

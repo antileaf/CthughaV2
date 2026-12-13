@@ -3,6 +3,7 @@ package com.cthugha.cards;
 import com.badlogic.gdx.graphics.Color;
 import com.cthugha.flare.FlareCardQueueItem;
 import com.cthugha.flare.FlareHelper;
+import com.cthugha.power.JadeCandlePower;
 import com.evacipated.cardcrawl.mod.stslib.patches.FlavorText;
 import com.cthugha.cards.interfaces.RightClickableCard;
 import com.cthugha.utils.LanguageHelper;
@@ -100,15 +101,15 @@ public abstract class AbstractCthughaCard extends AbstractSignatureCard implemen
 			this.textureBackgroundSmallImg = null;
 	}
 
-	@Override
-	public void triggerOnGlowCheck() {
-//		super.triggerOnGlowCheck();
-
-		this.glowColor = BLUE_BORDER_GLOW_COLOR;
-
-		if (this.canShining && this.shining())
-			this.glowColor = GREEN_BORDER_GLOW_COLOR;
-	}
+//	@Override
+//	public void triggerOnGlowCheck() {
+////		super.triggerOnGlowCheck();
+//
+//		this.glowColor = BLUE_BORDER_GLOW_COLOR;
+//
+//		if (this.canZhiLiao && CthughaHelper.canTriggerZhiLiao())
+//			this.glowColor = GREEN_BORDER_GLOW_COLOR;
+//	}
 
 //	@Override
 //	public Texture getBackgroundSmallTexture() {
@@ -122,9 +123,9 @@ public abstract class AbstractCthughaCard extends AbstractSignatureCard implemen
 //		return super.getBackgroundSmallTexture();
 //	}
 
-	// 衔烛
-	public boolean shining() {
-		return this.shunRan != -1 && this.hasTriggeredShunRanThisTurn;
+	public boolean shiningCheck() { // 衔烛
+		return this.shunRan != -1 && (AbstractDungeon.player.hasPower(JadeCandlePower.POWER_ID) ||
+				this.hasTriggeredShunRanThisTurn);
 	}
 
 	@Override
@@ -349,14 +350,29 @@ public abstract class AbstractCthughaCard extends AbstractSignatureCard implemen
 
 		AbstractDungeon.actionManager.cardQueue.add(new FlareCardQueueItem(this));
 
+//		this.triggeredShunRan = true;
+//		this.updateBgImg();
+	}
+	
+	public void triggerShunRanAndUpdateBgImg() {
 		this.triggeredShunRan = true;
 		this.updateBgImg();
 	}
+	
+	public void onShining() {} // 要手动调用，这个接口主要是方便写玉烛
 
 	public void onFlare(int level) {}
+	
+	public boolean skipFlareSelection() {
+		return false;
+	}
 
 	public int modifyFlareLevel() {
 		return -1;
+	}
+	
+	public int extraFlareLevel() {
+		return 0;
 	}
 
 	// Returning true will cancel the flare action

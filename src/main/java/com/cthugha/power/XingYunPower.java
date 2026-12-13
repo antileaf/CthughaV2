@@ -22,12 +22,13 @@ public class XingYunPower extends AbstractPower {
 //        this.img = new Texture("cthughaResources/img/power/217_32.png");
     }
 
+    @Override
     public void updateDescription() {
         this.description = powerStrings.DESCRIPTIONS[0] + this.amount + powerStrings.DESCRIPTIONS[1];
     }
 
+    @Override
     public void atEndOfTurn(boolean isPlayer) {
         this.addToBot(new RemoveSpecificPowerAction(this.owner, this.owner, POWER_ID));
     }
-
 }

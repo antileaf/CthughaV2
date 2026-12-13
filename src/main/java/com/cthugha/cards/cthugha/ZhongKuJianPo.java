@@ -3,6 +3,7 @@ package com.cthugha.cards.cthugha;
 import com.cthugha.actions.utils.AnonymousAction;
 import com.cthugha.cards.AbstractCthughaCard;
 import com.cthugha.enums.AbstractCardEnum;
+import com.cthugha.power.LifeburnPower;
 import com.cthugha.utils.CthughaHelper;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
@@ -13,7 +14,6 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.powers.PoisonPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import com.megacrit.cardcrawl.powers.WeakPower;
 
@@ -60,7 +60,7 @@ public class ZhongKuJianPo extends AbstractCthughaCard {
                             new WeakPower(m, this.magicNumber, false)));
                 } else {
                     this.addToBot(new ApplyPowerAction(m, p,
-                            new PoisonPower(m, p, this.secondaryMagicNumber)));
+                            new LifeburnPower(m, this.secondaryMagicNumber)));
                 }
             }
         }));

@@ -3,7 +3,7 @@ package com.cthugha.cards.cthugha;
 import com.cthugha.cards.AbstractCthughaCard;
 import com.cthugha.enums.AbstractCardEnum;
 import com.cthugha.utils.CthughaHelper;
-import com.cthugha.power.HeiYanPower;
+import com.cthugha.power.LifeburnPower;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -11,13 +11,13 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
-public class HeiYanYiShi extends AbstractCthughaCard {
+public class MothToFlame extends AbstractCthughaCard {
 
-    public static final String ID = CthughaHelper.makeID(HeiYanYiShi.class.getSimpleName());
+    public static final String ID = CthughaHelper.makeID(MothToFlame.class.getSimpleName());
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
     private static final String NAME = cardStrings.NAME;
     private static final String DESCRIPTION = cardStrings.DESCRIPTION;
-    private static final String IMG_PATH = "cthughaResources/img/card/132.png";
+    private static final String IMG_PATH = "cthughaResources/img/card/Moth to Flame.png";
 
     private static final int COST = 2;
     private static final CardType TYPE = CardType.SKILL;
@@ -25,7 +25,7 @@ public class HeiYanYiShi extends AbstractCthughaCard {
     private static final CardRarity RARITY = CardRarity.UNCOMMON;
     private static final CardTarget TARGET = CardTarget.ALL_ENEMY;
 
-    public HeiYanYiShi() {
+    public MothToFlame() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, TYPE, COLOR, RARITY, TARGET);
 
         this.magicNumber = this.baseMagicNumber = 21;
@@ -38,7 +38,7 @@ public class HeiYanYiShi extends AbstractCthughaCard {
         for (AbstractMonster mo : AbstractDungeon.getMonsters().monsters)
             if (!mo.isDeadOrEscaped())
                 this.addToBot(new ApplyPowerAction(mo, p,
-                        new HeiYanPower(mo, this.magicNumber)));
+                        new LifeburnPower(mo, this.magicNumber)));
     }
 
     @Override
@@ -47,7 +47,7 @@ public class HeiYanYiShi extends AbstractCthughaCard {
             for (AbstractMonster m : AbstractDungeon.getMonsters().monsters)
                 if (!m.isDeadOrEscaped())
                     this.addToBot(new ApplyPowerAction(m, AbstractDungeon.player,
-                            new HeiYanPower(m, this.secondaryMagicNumber)));
+                            new LifeburnPower(m, this.secondaryMagicNumber)));
         }
     }
 

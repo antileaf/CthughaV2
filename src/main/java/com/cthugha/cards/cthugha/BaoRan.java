@@ -48,8 +48,13 @@ public class BaoRan extends AbstractCthughaCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        if (this.shining())
-            this.addToBot(new GainEnergyAction(1));
+        if (this.shiningCheck())
+            this.onShining();
+    }
+    
+    @Override
+    public void onShining() {
+        this.addToBot(new GainEnergyAction(1));
     }
 
     @Override

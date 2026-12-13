@@ -30,6 +30,8 @@ public class XinXiuEr extends AbstractCthughaCard {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, TYPE, COLOR, RARITY, TARGET);
 
         this.magicNumber = this.baseMagicNumber = 2;
+        
+        this.cardsToPreview = new Burn();
     }
 
     @Override

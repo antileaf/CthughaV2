@@ -3,6 +3,8 @@ package com.cthugha.utils;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.cthugha.cards.AbstractCthughaCard;
+import com.cthugha.cards.cthugha.*;
 import com.cthugha.enums.CustomTags;
 import com.evacipated.cardcrawl.modthespire.Loader;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
@@ -11,12 +13,29 @@ import com.megacrit.cardcrawl.cards.status.Burn;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
+import com.megacrit.cardcrawl.localization.UIStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 
 import java.util.ArrayList;
 
 public abstract class CthughaHelper {
+	public static String[] Signature_A20Act5 = new String[] {
+			YingHuoLiHuo.ID,
+			HeLuSiZhiYan.ID,
+			DaoHuoShiYan.ID,
+			DaysTooShort.ID
+	};
+	
+	public static String[] Signature_Act5 = new String[] {
+			ShiftingStar.ID,
+			Burn.ID
+	};
+	
+	public static String[] Signature_OriginalCharA20 = new String[] {
+			ChiYanHuaZhan.ID
+	};
+	
 	public static String makeID(String id) {
 		return "Cthugha:" + id;
 	}
@@ -30,6 +49,41 @@ public abstract class CthughaHelper {
 	// 灼伤牌
 	public static boolean isBurnCard(AbstractCard card) {
 		return isBurn(card) || card.hasTag(CustomTags.Burn_Card);
+	}
+	
+	public static int getShunRanLevel(AbstractCard card) {
+		if (!isBurnCard(card))
+			return 0;
+		
+		if (card instanceof AbstractCthughaCard)
+			return 1 + ((AbstractCthughaCard) card).extraFlareLevel();
+		
+		return 1;
+	}
+	
+	public static int calculateTotalShunRanLevel(ArrayList<AbstractCard> cards) {
+		int sum = 0;
+		
+		for (AbstractCard c : cards) {
+			if (c instanceof AbstractCthughaCard) {
+				AbstractCthughaCard ac = (AbstractCthughaCard) c;
+				if (ac.modifyFlareLevel() != -1)
+					return ac.modifyFlareLevel();
+				
+				if (ac.cancelFlare())
+					return -1;
+			}
+			
+			sum += getShunRanLevel(c);
+		}
+		
+		return sum;
+	}
+	
+	public static String getFlareMessage(int level) {
+		return level >= 0 ?
+				String.format(LanguageHelper.shunRanUIStrings.TEXT[2], level) :
+				LanguageHelper.shunRanUIStrings.TEXT[3];
 	}
 
 	// 打击牌

@@ -5,21 +5,15 @@ import java.util.ArrayList;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.cthugha.cards.AbstractCthughaCard;
-import com.cthugha.cards.cthugha.Chixiao;
 import com.cthugha.cards.cthugha.ShiftingStar;
 import com.cthugha.cards.cthugha.StarSpear;
 import com.cthugha.effect.StatsScreenEffect;
-import com.cthugha.orbs.FireVampire;
-import com.cthugha.patches.fire_vampire.GameActionManagerPatch;
 import com.cthugha.utils.ConfigHelper;
 import com.cthugha.utils.CthughaHelper;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.AbstractGameAction.AttackEffect;
-import com.megacrit.cardcrawl.actions.common.DamageRandomEnemyAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.cards.AbstractCard.CardColor;
-import com.megacrit.cardcrawl.cards.DamageInfo.DamageType;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.EnergyManager;
@@ -31,19 +25,12 @@ import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.helpers.ScreenShake;
 import com.megacrit.cardcrawl.localization.CharacterStrings;
 import com.megacrit.cardcrawl.localization.TutorialStrings;
-import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.orbs.AbstractOrb;
-import com.megacrit.cardcrawl.orbs.EmptyOrbSlot;
-import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.screens.CharSelectInfo;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import basemod.abstracts.CustomPlayer;
 
 import com.cthugha.enums.*;
-import com.cthugha.object.AbstractSpirit;
-import com.cthugha.patches.SpiritField;
-import com.cthugha.power.HeiYanPower;
-import com.cthugha.power.XingYunPower;
+import com.cthugha.power.LifeburnPower;
 import com.cthugha.relics.cthugha.HuoTiHuoYan;
 import com.cthugha.ui.SkinSelectScreen;
 import com.megacrit.cardcrawl.ui.FtueTip;
@@ -97,7 +84,7 @@ public class Cthugha extends CustomPlayer {
 
         this.refreshSkin();
 
-        HeiYanPower.percentage = HeiYanPower.BASE_PERCENTAGE;
+        LifeburnPower.percentage = LifeburnPower.BASE_PERCENTAGE;
     }
 
     public void refreshSkin() {
@@ -255,10 +242,11 @@ public class Cthugha extends CustomPlayer {
         return new Cthugha("Cthugha");
     }
 
-    public void onVictory() {
-        super.onVictory();
-        HeiYanPower.percentage = HeiYanPower.BASE_PERCENTAGE;
-    }
+    // Moved to patch
+//    public void onVictory() {
+//        super.onVictory();
+//        HeiYanPower.percentage = HeiYanPower.BASE_PERCENTAGE;
+//    }
 
     // Moved to patch
 //    public void useCard(AbstractCard c, AbstractMonster monster, int energyOnUse) {
@@ -269,30 +257,32 @@ public class Cthugha extends CustomPlayer {
 //        super.useCard(c, monster, energyOnUse);
 //    }
 
-    @Override
-    public void channelOrb(AbstractOrb orbToSet) {
-        if (this.maxOrbs > 0 && orbToSet instanceof FireVampire)
-            Chixiao.updateAll();
+    // Moved to patch
+//    @Override
+//    public void channelOrb(AbstractOrb orbToSet) {
+//        if (this.maxOrbs > 0 && orbToSet instanceof FireVampire)
+//            Chixiao.updateAll();
+//
+//        super.channelOrb(orbToSet);
+//    }
 
-        super.channelOrb(orbToSet);
-    }
-
-    public void removeNextOrb() {
-        AbstractOrb orb = this.orbs.isEmpty() ? null : this.orbs.get(0);
-        if (orb != null && !(orb instanceof EmptyOrbSlot)) {
-            Chixiao.updateAll();
-            GameActionManagerPatch.Fields.orbsRemovedThisCombat
-                    .get(AbstractDungeon.actionManager).add(orb);
-        }
-
-        super.removeNextOrb();
-
-        if (AbstractDungeon.player.hasPower(XingYunPower.POWER_ID)) {
-            AbstractPower power = AbstractDungeon.player.getPower(XingYunPower.POWER_ID);
-            AbstractDungeon.actionManager.addToBottom(new DamageRandomEnemyAction(
-                    new DamageInfo(AbstractDungeon.player, power.amount, DamageType.THORNS), AttackEffect.NONE));
-        }
-    }
+    // Moved to patch
+//    public void removeNextOrb() {
+//        AbstractOrb orb = this.orbs.isEmpty() ? null : this.orbs.get(0);
+//        if (orb != null && !(orb instanceof EmptyOrbSlot)) {
+//            Chixiao.updateAll();
+//            GameActionManagerPatch.Fields.orbsRemovedThisCombat
+//                    .get(AbstractDungeon.actionManager).add(orb);
+//        }
+//
+//        super.removeNextOrb();
+//
+//        if (AbstractDungeon.player.hasPower(XingYunPower.POWER_ID)) {
+//            AbstractPower power = AbstractDungeon.player.getPower(XingYunPower.POWER_ID);
+//            AbstractDungeon.actionManager.addToBottom(new DamageRandomEnemyAction(
+//                    new DamageInfo(AbstractDungeon.player, power.amount, DamageType.THORNS), AttackEffect.NONE));
+//        }
+//    }
 
     // 碎心图片
     @Override

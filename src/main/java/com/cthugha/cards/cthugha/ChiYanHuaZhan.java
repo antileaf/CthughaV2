@@ -45,7 +45,7 @@ public class ChiYanHuaZhan extends AbstractCthughaCard {
     public void upgrade() {
         if (!this.upgraded) {
             this.upgradeName();
-            this.rawDescription = UPGRADE_DESCRIPTION;
+//            this.rawDescription = UPGRADE_DESCRIPTION;
             this.initializeDescription();
 
             this.upgradeDamage(3);

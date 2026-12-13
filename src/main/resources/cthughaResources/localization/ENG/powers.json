@@ -5,10 +5,10 @@
       "In the remaining time of this turn, whenever your #yBurn #yCards or #yFireVampire deals damage, gain #b%d block."
     ]
   },
-  "Cthugha:HeiYanPower": {
-    "NAME": "BlackFlame",
+  "Cthugha:LifeburnPower": {
+    "NAME": "Lifeburn",
     "DESCRIPTIONS": [
-      "BlackFlamed creatures lose #b%d max HP, and lose HP and max HP equals to #b%d%% of the value of #yBlackFlame ( #b%d ) at the start of their turn."
+      "Lifeburned creatures lose #b%d max HP, and lose HP and max HP equals to #b%d%% of the value of #yLifeburn ( #b%d ) at the start of their turn."
     ]
   },
   "Cthugha:BeiLuoShiMenXieDingPower": {
@@ -142,6 +142,24 @@
     "DESCRIPTIONS": [
       "Whenever you channel #yFireVampire in NL the first slot: Draw #b%d card; NL the last slot: Gain [E] . ",
       "Whenever you channel #yFireVampire in NL the first slot: Draw #b%d cards; NL the last slot: Gain [E] . "
+    ]
+  },
+  "Cthugha:EvanescentRadiancePower": {
+    "NAME": "Evanescent Radiance",
+    "DESCRIPTIONS": [
+      "Whenever you play an #yAttack , lose #b%1$d #yDexterity this turn; NL Whenever you play a #ySkill , lose #b%1$d #yStrength this turn."
+    ]
+  },
+  "Cthugha:BurnStuddedPower": {
+    "NAME": "Burn Studded",
+    "DESCRIPTIONS": [
+      "Increase the #yFlare costs of all #yBurn-Studded by #b%d this turn."
+    ]
+  },
+  "Cthugha:JadeCandlePower": {
+    "NAME": "Jade Candle",
+    "DESCRIPTIONS": [
+      "This turn, all #yShining effects can be triggered directly."
     ]
   },
   

@@ -40,7 +40,9 @@ public class LettersOfNestar extends CustomRelic {
 	@Override
 	public void atTurnStart() {
 		if (AbstractDungeon.player.drawPile.group.stream()
-				.anyMatch(CthughaHelper::isBurnCard))
+				.anyMatch(CthughaHelper::isBurnCard) ||
+				AbstractDungeon.player.discardPile.group.stream()
+						.anyMatch(CthughaHelper::isBurnCard))
 			this.flash();
 
 		this.addToBot(new DrawSpecificCardAction(CthughaHelper::isBurnCard, 2));

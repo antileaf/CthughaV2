@@ -2,6 +2,7 @@ package com.cthugha;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 import basemod.eventUtil.AddEventParams;
@@ -20,6 +21,7 @@ import com.cthugha.dungeons.the_tricuspid_gate.monsters.Areshkagal;
 import com.cthugha.dungeons.the_tricuspid_gate.proceed.ConfirmProceedScreen;
 import com.cthugha.events.ReplacedVampires;
 import com.cthugha.glow.BaoYanGlowInfo;
+import com.cthugha.glow.ShiningGlowInfo;
 import com.cthugha.glow.ZhiLiaoGlowInfo;
 import com.cthugha.patches.misc.HPLostThisCombatPatch;
 import com.cthugha.potions.EvilSunrise;
@@ -29,7 +31,7 @@ import com.cthugha.strings.CthughaCardModifierStrings;
 import com.cthugha.ui.SkinSelectScreen;
 import com.cthugha.utils.*;
 import com.cthugha.potions.BottledHell;
-import com.cthugha.power.HeiYanPower;
+import com.cthugha.power.LifeburnPower;
 import com.cthugha.variable.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -107,7 +109,7 @@ public class Cthugha_Core implements
 
 	// 除以255得出需要的参数。你也可以直接写出计算值。
 	public static final Color BLOOD_COLOR = new Color(249.0F / 255.0F, 1.0F / 255.0F, 5.0F / 255.0F, 1.0F);
-
+	
 	// 构造方法
 	public Cthugha_Core() {
 		BaseMod.subscribe(this);
@@ -226,7 +228,7 @@ public class Cthugha_Core implements
 		BaoYanHelper.initPreBattle();
 		EnergyHelper.initPreBattle();
 
-		HeiYanPower.percentage = HeiYanPower.BASE_PERCENTAGE;
+		LifeburnPower.percentage = LifeburnPower.BASE_PERCENTAGE;
 
 		HPLostThisCombatPatch.HPLostThisCombat = 0;
 
@@ -238,7 +240,7 @@ public class Cthugha_Core implements
 		BaoYanHelper.clearPostBattle();
 		EnergyHelper.clearPostBattle();
 
-		HeiYanPower.percentage = HeiYanPower.BASE_PERCENTAGE;
+		LifeburnPower.percentage = LifeburnPower.BASE_PERCENTAGE;
 
 		HPLostThisCombatPatch.HPLostThisCombat = 0;
 	}
@@ -250,6 +252,7 @@ public class Cthugha_Core implements
 
 		CardBorderGlowManager.addGlowInfo(new BaoYanGlowInfo());
 		CardBorderGlowManager.addGlowInfo(new ZhiLiaoGlowInfo());
+		CardBorderGlowManager.addGlowInfo(new ShiningGlowInfo());
 
 		BaseMod.addPotion(BottledHell.class, Color.SCARLET, Color.FIREBRICK, null,
 				BottledHell.ID, MyPlayerClassEnum.CTHUGHA_PLAYER_CLASS);
@@ -309,21 +312,12 @@ public class Cthugha_Core implements
 			SignatureHelper.addUnlockConditions("cthughaResources/localization/" +
 					lang + "/signature.json");
 
-			ArrayList<String> A20 = new ArrayList<String>() {{
-				add(DaoHuoShiYan.ID);
-				add(HeLuSiZhiYan.ID);
-				add(YingHuoLiHuo.ID);
-			}};
-
-			ArrayList<String> OriginalCharA20 = new ArrayList<String>() {{
-				add(ChiYanHuaZhan.ID);
-			}};
-
 			new AutoAdd("CthughaV2")
 					.packageFilter("com.cthugha.cards.cthugha")
 					.any(AbstractSignatureCard.class, (info, card) -> {
-						if (card.hasSignature && !card.cardID.equals(ShiftingStar.ID) &&
-								!A20.contains(card.cardID) && !OriginalCharA20.contains(card.cardID))
+						if (card.hasSignature && !Arrays.asList(CthughaHelper.Signature_A20Act5).contains(card.cardID) &&
+								!Arrays.asList(CthughaHelper.Signature_Act5).contains(card.cardID) &&
+								!Arrays.asList(CthughaHelper.Signature_OriginalCharA20).contains(card.cardID))
 							SignatureHelper.unlock(card.cardID, true);
 					});
 

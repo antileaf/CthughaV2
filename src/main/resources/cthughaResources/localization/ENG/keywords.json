@@ -2,27 +2,26 @@
     {
         "NAMES": [
             "Fire Vampire",
-            "firevampire",
             "fire_vampire",
+            "firevampire",
             "FireVampire"
         ],
-        "DESCRIPTION": "At the end of your turn, absorb a #yBurn from your hand, deal ( #b5 + #yBurn damage) damage to a random enemy, then discard that #yBurn."
+        "DESCRIPTION": "At the end of your turn, absorb a #yBurn from your hand, deal ( #b5 + #yBurn damage) damage to a random enemy, then discard that #yBurn ."
     },
     {
         "NAMES": [
             "Blaze",
             "blaze"
         ],
-        "DESCRIPTION": "When you already have #b6 #yFire #yVampires, this card triggers an additional effect when played."
+        "DESCRIPTION": "When you already have #b6 #yFire #yVampire , this card triggers an additional effect when played."
     },
     {
         "NAMES": [
-            "Black Flame",
-            "black_flame",
-            "blackflame",
-            "blackflamed"
+            "Lifeburn",
+            "lifeburn",
+            "lifeburned"
         ],
-        "DESCRIPTION": "When applied, lose max HP equals to #yBlack #yFlame. #yBlack #yFlamed creatures lose HP and max HP equals to #b10% of #yBlack #yFlame at the start of their turn."
+        "DESCRIPTION": "When applied, lose max HP equals to #yLifeburn . #yLifeburned creatures lose HP and max HP equals to #b10% of #yLifeburn at the start of their turn."
     },
     {
         "NAMES": [
@@ -43,7 +42,7 @@
             "Flare",
             "flare"
         ],
-        "DESCRIPTION": "Each #yFlare card can be trigged once per turn. #bRight #bClick to #yExhaust any number of #yBurn #yCard in your hand, trigger corresponding effects within the number of #yExhausted cards."
+        "DESCRIPTION": "Each #yFlare card can be triggered once per turn. #bRight #bClick to #yExhaust any number of #yBurn #yCard in your hand, trigger corresponding effects within the number of #yExhausted cards."
     },
     {
         "NAMES": [
@@ -64,7 +63,7 @@
             "Extinguish",
             "extinguish"
         ],
-        "DESCRIPTION": "Can only be triggered if no #yAttack cards have been played this turn. After triggering this effect, you cannot play any #yAttack cards this turn."
+        "DESCRIPTION": "Can only be triggered if no #yAttacks have been played this turn. After triggering this effect, you cannot play any #yAttacks this turn."
     },
     {
         "NAMES": [
@@ -86,8 +85,8 @@
             "Burn Card",
             "burn_card",
             "burncard",
-            "burncards",
-            "burn_cards"
+            "burn_cards",
+            "burncards"
         ],
         "DESCRIPTION": "All cards with names including \"Burn\"."
     },
@@ -103,6 +102,12 @@
             "Temp_HP"
         ],
         "DESCRIPTION": "Temporary HP disappears at the end of combat."
+    },
+    {
+        "NAMES": [
+            "Drain",
+            "drain"
+        ],
+        "DESCRIPTION": "When discarded, trigger this effect."
     }
-    
 ]

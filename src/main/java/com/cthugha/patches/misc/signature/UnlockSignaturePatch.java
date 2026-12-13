@@ -4,13 +4,14 @@ import basemod.BaseMod;
 import basemod.ReflectionHacks;
 import basemod.abstracts.CustomUnlock;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.cthugha.Cthugha_Core;
 import com.cthugha.cards.cthugha.*;
 import com.cthugha.characters.Cthugha;
 import com.cthugha.dungeons.the_tricuspid_gate.TheTricuspidGate;
 import com.cthugha.utils.CthughaHelper;
 import com.evacipated.cardcrawl.modthespire.lib.*;
 import com.megacrit.cardcrawl.cards.status.Burn;
-import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.characters.*;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
@@ -39,12 +40,11 @@ public class UnlockSignaturePatch {
 			if (AbstractDungeon.player instanceof Cthugha && _inst instanceof VictoryScreen &&
 					CardCrawlGame.dungeon instanceof TheTricuspidGate &&
 					ReflectionHacks.getPrivate(_inst, GameOverScreen.class, "unlockBundle") == null &&
-					(!SignatureHelper.isUnlocked(Burn.ID) || !SignatureHelper.isUnlocked(ShiftingStar.ID))) {
-				SignatureHelper.unlock(Burn.ID, true);
-				SignatureHelper.enable(Burn.ID, true);
-
-				SignatureHelper.unlock(ShiftingStar.ID, true);
-				SignatureHelper.enable(ShiftingStar.ID, true);
+					!Arrays.stream(CthughaHelper.Signature_Act5).allMatch(SignatureHelper::isUnlocked)) {
+				Arrays.stream(CthughaHelper.Signature_Act5).forEach(id -> {
+					SignatureHelper.unlock(id, true);
+					SignatureHelper.enable(id, true);
+				});
 
 				ArrayList<AbstractUnlock> unlocks = new ArrayList<>();
 				for (int i = 0; i < 3; i++) {
@@ -61,24 +61,39 @@ public class UnlockSignaturePatch {
 			}
 			else if (AbstractDungeon.player instanceof Cthugha && _inst instanceof VictoryScreen &&
 					CardCrawlGame.dungeon instanceof TheTricuspidGate && AbstractDungeon.ascensionLevel >= 20 &&
-					(!SignatureHelper.isUnlocked(DaoHuoShiYan.ID) || !SignatureHelper.isUnlocked(HeLuSiZhiYan.ID) ||
-							!SignatureHelper.isUnlocked(YingHuoLiHuo.ID))) {
-				SignatureHelper.unlock(DaoHuoShiYan.ID, true);
-				SignatureHelper.enable(DaoHuoShiYan.ID, true);
-
-				SignatureHelper.unlock(HeLuSiZhiYan.ID, true);
-				SignatureHelper.enable(HeLuSiZhiYan.ID, true);
-
-				SignatureHelper.unlock(YingHuoLiHuo.ID, true);
-				SignatureHelper.enable(YingHuoLiHuo.ID, true);
+					!Arrays.stream(CthughaHelper.Signature_A20Act5).allMatch(SignatureHelper::isUnlocked)) {
+				Arrays.stream(CthughaHelper.Signature_A20Act5).forEach(id -> {
+					SignatureHelper.unlock(id, true);
+					SignatureHelper.enable(id, true);
+				});
 
 				ArrayList<AbstractUnlock> unlocks = new ArrayList<>();
-				for (String id : new String[] {DaoHuoShiYan.ID, HeLuSiZhiYan.ID, YingHuoLiHuo.ID}) {
+				for (String id : CthughaHelper.Signature_A20Act5) {
 					AbstractUnlock unlock = new CustomUnlock(id);
 					unlock.card = unlock.card.makeCopy();
 					unlocks.add(unlock);
 				}
 
+				patched = unlocks;
+			}
+			else if ((AbstractDungeon.player instanceof Ironclad ||
+					AbstractDungeon.player instanceof TheSilent ||
+					AbstractDungeon.player instanceof Defect ||
+					AbstractDungeon.player instanceof Watcher) && _inst instanceof VictoryScreen &&
+					CardCrawlGame.dungeon instanceof TheTricuspidGate && AbstractDungeon.ascensionLevel >= 20 &&
+					!Arrays.stream(CthughaHelper.Signature_OriginalCharA20).allMatch(SignatureHelper::isUnlocked)) {
+				Arrays.stream(CthughaHelper.Signature_OriginalCharA20).forEach(id -> {
+					SignatureHelper.unlock(id, true);
+					SignatureHelper.enable(id, true);
+				});
+				
+				ArrayList<AbstractUnlock> unlocks = new ArrayList<>();
+				for (String id : CthughaHelper.Signature_OriginalCharA20) {
+					AbstractUnlock unlock = new CustomUnlock(id);
+					unlock.card = unlock.card.makeCopy();
+					unlocks.add(unlock);
+				}
+				
 				patched = unlocks;
 			}
 			else

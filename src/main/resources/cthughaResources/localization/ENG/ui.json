@@ -23,7 +23,9 @@
   "Cthugha:ShunRan": {
     "TEXT": [
       "Used for Flare( %s )",
-      "This card has already been used for Flare this turn."
+      "This card has already been used for Flare this turn.",
+      "Current Flare level: %d",
+      "Will [#ff7c80]cancel[] Flare"
     ]
   },
   
@@ -129,8 +131,8 @@
   "Cthugha:ConfirmProceedPopup": {
     "TEXT": [
       "Are you sure?",
-      "Are you sure to leave now? If you do not want to challenge Act 5, you are still treated as Victory.",
-      "Are you ready to go to Act 5? You will face a very powerful enemy."
+      "Are you sure to leave now? Even if you do not want to challenge Act 5, you are still treated as Victory.",
+      "Are you ready to go to Act 5? You will face a VERY STRONG enemy."
     ]
   }
 }

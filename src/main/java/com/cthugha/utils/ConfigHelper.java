@@ -21,7 +21,7 @@ public class ConfigHelper {
 	@Deprecated
 	public static final String USE_SIGNATURE = "use_signature";
 
-	public static final String HAS_CHECKED_HISTORY = "has_checked_history_long_sword_zheng_xia_tou";
+	public static final String HAS_CHECKED_HISTORY = "has_checked_history_261113";
 
 	public static final String SECOND_CONFIRM = "second_confirm";
 
