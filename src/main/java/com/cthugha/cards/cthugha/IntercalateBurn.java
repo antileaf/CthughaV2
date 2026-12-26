@@ -49,7 +49,8 @@ public class IntercalateBurn extends AbstractCthughaCard {
                 AbstractDungeon.player.exhaustPile.contains(this))) {
             this.rawDescription =
                     (this.upgraded ? cardStrings.UPGRADE_DESCRIPTION : cardStrings.DESCRIPTION) +
-                    String.format(cardStrings.EXTENDED_DESCRIPTION[0], this.counter);
+                    String.format(cardStrings.EXTENDED_DESCRIPTION[
+                            cardStrings.EXTENDED_DESCRIPTION.length > 1 && this.counter > 1 ? 1 : 0], this.counter);
         }
         else
             this.rawDescription = this.upgraded ? cardStrings.UPGRADE_DESCRIPTION : cardStrings.DESCRIPTION;

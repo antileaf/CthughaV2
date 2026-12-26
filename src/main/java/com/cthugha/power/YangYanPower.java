@@ -4,6 +4,7 @@ import com.cthugha.cards.AbstractCthughaCard;
 import com.cthugha.enums.CustomTags;
 import com.cthugha.utils.CthughaHelper;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
+import com.megacrit.cardcrawl.actions.common.ReducePowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -47,5 +48,7 @@ public class YangYanPower extends AbstractPower {
 
         if (triggered)
             this.flash();
+
+        this.addToBot(new ReducePowerAction(this.owner, this.owner, this, 1));
     }
 }

@@ -88,6 +88,8 @@ public class FlareSelectScreenQolPatch {
 				previewCard.drawScale = previewCard.targetDrawScale = 1.0F;
 				previewCard.angle = 0.0F;
 				previewCard.stopGlowing();
+				previewCard.unfadeOut();
+				previewCard.lighten(true);
 				
 				SignatureHelperInternal.forceToShowDescription(previewCard);
 				

@@ -8,9 +8,8 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.powers.NoDrawPower;
 
-// 抽指定的卡
+// 抽指定的卡，不洗牌
 public class DrawSpecificCardAction extends AbstractGameAction {
-
     Predicate<AbstractCard> filter;
     int amount;
 

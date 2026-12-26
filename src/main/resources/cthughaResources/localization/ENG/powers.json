@@ -200,5 +200,13 @@
     "DESCRIPTIONS": [
       "At the end of this round, gain #b%d #yStrength."
     ]
+  },
+
+  "Cthugha:YangYanPower": {
+    "NAME": "Dazzling Sunlight",
+    "DESCRIPTIONS": [
+      "#yRetain all #yFlare cards this turn.",
+      "#yRetain all #yFlare cards in #b%d turns."
+    ]
   }
 }

@@ -207,7 +207,7 @@
     },
     "Cthugha:YangYan": {
         "NAME": "Dazzling Sunlight",
-        "DESCRIPTION": "Deal !D! damage. NL cthugha:Flare !shunRan! : Deal !cthughaD2! damage to ALL enemies. NL cthugha:Flare !shunRan2! : Retain all cthugha:Flare cards this turn."
+        "DESCRIPTION": "Deal !D! damage. NL cthugha:Flare !shunRan! : Deal !cthughaD2! damage to ALL enemies. NL When played or cthugha:Flare !shunRan2! : Retain all cthugha:Flare cards this turn."
     },
     "Cthugha:HuoYanHuXi": {
         "NAME": "Fire Breath",
@@ -401,7 +401,7 @@
         "NAME": "Intercalate Burn",
         "DESCRIPTION": "Add 1 *Burn *Essence to your hand. NL Whenever you trigger cthugha:Flare by !M! times, return this to your hand.",
         "UPGRADE_DESCRIPTION": "Add 1 *Burn *Essence+ to your hand. NL Whenever you trigger cthugha:Flare by !M! times, return this to your hand.",
-        "EXTENDED_DESCRIPTION": [" NL (%d time(s) left)"]
+        "EXTENDED_DESCRIPTION": [" NL (%d time left)", " NL (%d times left)"]
     },
 
     "Cthugha:Fuse": {

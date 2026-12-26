@@ -2,7 +2,9 @@ package com.cthugha.relics.cthugha;
 
 import basemod.abstracts.CustomRelic;
 import com.cthugha.actions.common.DrawSpecificCardAction;
+import com.cthugha.actions.utils.AnonymousAction;
 import com.cthugha.utils.CthughaHelper;
+import com.megacrit.cardcrawl.actions.common.EmptyDeckShuffleAction;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 
@@ -45,6 +47,13 @@ public class LettersOfNestar extends CustomRelic {
 						.anyMatch(CthughaHelper::isBurnCard))
 			this.flash();
 
-		this.addToBot(new DrawSpecificCardAction(CthughaHelper::isBurnCard, 2));
+		this.addToBot(new AnonymousAction(() -> {
+			this.addToTop(new DrawSpecificCardAction(CthughaHelper::isBurnCard, 2));
+
+			if (AbstractDungeon.player.drawPile.isEmpty() &&
+					AbstractDungeon.player.discardPile.group.stream()
+							.anyMatch(CthughaHelper::isBurnCard))
+				this.addToTop(new EmptyDeckShuffleAction());
+		}));
 	}
 }

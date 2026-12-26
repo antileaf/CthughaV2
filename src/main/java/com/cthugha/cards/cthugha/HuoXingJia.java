@@ -92,15 +92,19 @@ public class HuoXingJia extends AbstractCthughaCard {
 
         this.addToBot(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn),
                 AbstractGameAction.AttackEffect.BLUNT_HEAVY));
-        this.addToBot(new ApplyPowerAction(m, p, new VulnerablePower(m, count, false)));
+
+        if (count > 0)
+            this.addToBot(new ApplyPowerAction(m, p, new VulnerablePower(m, count, false)));
 
         // if (isLowestHealth) {
-            AbstractMonster otherM = AbstractDungeon.getMonsters().getRandomMonster(m, true);
-            if (otherM != null && otherM != m) {
-                this.addToBot(new DamageAction(otherM, new DamageInfo(p, this.damage, this.damageTypeForTurn),
-                        AbstractGameAction.AttackEffect.BLUNT_HEAVY));
+        AbstractMonster otherM = AbstractDungeon.getMonsters().getRandomMonster(m, true);
+        if (otherM != null && otherM != m) {
+            this.addToBot(new DamageAction(otherM, new DamageInfo(p, this.damage, this.damageTypeForTurn),
+                    AbstractGameAction.AttackEffect.BLUNT_HEAVY));
+
+            if (count > 0)
                 this.addToBot(new ApplyPowerAction(otherM, p, new VulnerablePower(otherM, count, false)));
-            }
+        }
         // }
     }
 
